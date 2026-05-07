@@ -389,10 +389,7 @@ impl Lock {
 
             let id = package.id.clone();
             if let Some(locked_dist) = packages.insert(id, package) {
-                return Err(LockErrorKind::DuplicatePackage {
-                    id: locked_dist.id.clone(),
-                }
-                .into());
+                return Err(LockErrorKind::DuplicatePackage { id: locked_dist.id }.into());
             }
         }
 
@@ -2045,7 +2042,7 @@ impl Lock {
                     return Ok(SatisfiesResult::MismatchedVersion(
                         &package.id.name,
                         version.clone(),
-                        Some(metadata.version.clone()),
+                        Some(metadata.version),
                     ));
                 }
 

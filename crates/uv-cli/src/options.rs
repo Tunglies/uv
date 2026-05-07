@@ -488,7 +488,7 @@ pub fn resolver_options(
             .combine(index_args.index.map(|index| {
                 index
                     .into_iter()
-                    .flat_map(|v| v.clone())
+                    .flatten()
                     .filter_map(Maybe::into_option)
                     .collect()
             })),
@@ -603,7 +603,7 @@ pub fn resolver_installer_options(
     let index = index_args.index.map(|index| {
         index
             .into_iter()
-            .flat_map(|v| v.clone())
+            .flatten()
             .filter_map(Maybe::into_option)
             .collect()
     });

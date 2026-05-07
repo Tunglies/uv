@@ -108,8 +108,8 @@ impl ExtraBuildRequires {
                                 }
                             } else {
                                 return Err(ExtraBuildRequiresError::VersionSpecifiersNotAllowed(
-                                    requirement.name.clone(),
-                                    Box::new(requirement.source.clone()),
+                                    requirement.name,
+                                    Box::new(requirement.source),
                                 ));
                             }
 

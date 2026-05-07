@@ -376,6 +376,7 @@ get_unwrap = "warn"
 rc_buffer = "warn"
 rc_mutex = "warn"
 rest_pat_in_fully_bound_structs = "warn"
+redundant_clone = "warn"
 if_not_else = "allow"
 use_self = "warn"
 

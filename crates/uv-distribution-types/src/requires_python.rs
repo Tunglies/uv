@@ -35,12 +35,11 @@ impl RequiresPython {
     /// Returns a [`RequiresPython`] to express `>=` equality with the given version.
     pub fn greater_than_equal_version(version: &Version) -> Self {
         let version = version.only_release();
+        let specifier = VersionSpecifier::greater_than_equal_version(version.clone());
         Self {
-            specifiers: VersionSpecifiers::from(VersionSpecifier::greater_than_equal_version(
-                version.clone(),
-            )),
+            specifiers: VersionSpecifiers::from(specifier),
             range: RequiresPythonRange(
-                LowerBound::new(Bound::Included(version.clone())),
+                LowerBound::new(Bound::Included(version)),
                 UpperBound::new(Bound::Unbounded),
             ),
         }
@@ -271,7 +270,7 @@ impl RequiresPython {
         // We want, e.g., `self.range.lower()` to be `>=3.8` and `target` to be `>=3.7`.
         //
         // That is: `target` should be less than or equal to `self.range.lower()`.
-        *self.range.lower() >= LowerBound(target.clone())
+        *self.range.lower() >= LowerBound(target)
     }
 
     /// Returns the [`VersionSpecifiers`] for the `Requires-Python` specifier.

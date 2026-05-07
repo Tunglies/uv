@@ -410,8 +410,8 @@ pub async fn unzip<D: Display, R: tokio::io::AsyncRead + Unpin>(
                             if !skip_validation {
                                 return Err(Error::ConflictingPaths {
                                     offset: entry.file_offset(),
-                                    local_path: local_header.relpath.clone(),
-                                    central_directory_path: relpath.clone(),
+                                    local_path: local_header.relpath,
+                                    central_directory_path: relpath,
                                 });
                             }
                         }

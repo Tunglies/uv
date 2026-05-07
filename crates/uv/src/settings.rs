@@ -840,7 +840,7 @@ impl ToolRunSettings {
             ));
 
         let filesystem_install_mirrors = filesystem_options
-            .map(|options| options.install_mirrors.clone())
+            .map(|options| options.install_mirrors)
             .unwrap_or_default();
 
         let mut settings = ResolverInstallerSettings::from(options.clone());
@@ -962,7 +962,7 @@ impl ToolInstallSettings {
             ));
 
         let filesystem_install_mirrors = filesystem_options
-            .map(|options| options.install_mirrors.clone())
+            .map(|options| options.install_mirrors)
             .unwrap_or_default();
 
         let mut settings = ResolverInstallerSettings::from(options.clone());
@@ -1245,7 +1245,6 @@ pub(crate) struct PythonListSettings {
 
 impl PythonListSettings {
     /// Resolve the [`PythonListSettings`] from the CLI and filesystem configuration.
-    #[expect(clippy::needless_pass_by_value)]
     pub(crate) fn resolve(
         args: PythonListArgs,
         filesystem: Option<FilesystemOptions>,
@@ -1293,7 +1292,6 @@ impl PythonListSettings {
         let pypy_install_mirror = environment
             .install_mirrors
             .pypy_install_mirror
-            .clone()
             .or(pypy_install_mirror_option);
 
         let kinds = if only_installed {
@@ -2030,7 +2028,7 @@ impl AddSettings {
                     .index
                     .clone()
                     .into_iter()
-                    .flat_map(|v| v.clone())
+                    .flatten()
                     .flatten()
                     .filter_map(Maybe::into_option),
             )

@@ -2132,7 +2132,6 @@ mod tests {
 
         assert_eq!(
             request
-                .clone()
                 .unset_defaults_for_host(&host)
                 .without_patch()
                 .simplified_display()
@@ -2164,7 +2163,6 @@ mod tests {
 
         assert_eq!(
             request
-                .clone()
                 .unset_defaults_for_host(&host)
                 .without_patch()
                 .simplified_display()
@@ -2196,7 +2194,6 @@ mod tests {
 
         assert_eq!(
             request
-                .clone()
                 .unset_defaults_for_host(&host)
                 .without_patch()
                 .simplified_display()
@@ -2228,7 +2225,6 @@ mod tests {
 
         assert_eq!(
             request
-                .clone()
                 .unset_defaults_for_host(&host)
                 .without_patch()
                 .simplified_display()
@@ -2308,7 +2304,7 @@ mod tests {
 
         // Test download without build
         let download_without_build = ManagedPythonDownload {
-            key: download_with_build.key.clone(),
+            key: download_with_build.key,
             url: Cow::Borrowed("https://example.com/python.tar.gz"),
             sha256: Some(Cow::Borrowed("abc123")),
             build: None,

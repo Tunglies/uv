@@ -382,6 +382,6 @@ mod tests {
         let url =
             DisplaySafeUrl::parse("https://username:password@second-example.com/foobar").unwrap();
         cache.insert(&url, credentials.clone());
-        assert_eq!(cache.get_url(&url, &username), Some(credentials.clone()));
+        assert_eq!(cache.get_url(&url, &username), Some(credentials));
     }
 }

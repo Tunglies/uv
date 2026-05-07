@@ -350,7 +350,7 @@ impl SourceBuild {
                         match_runtime: true,
                     } if requirement.source.is_empty() => {
                         Err(Error::UnmatchedRuntime(
-                            requirement.name.clone(),
+                            requirement.name,
                             // SAFETY: if `package_name` is `None`, the iterator is empty.
                             package_name.clone().unwrap(),
                         ))

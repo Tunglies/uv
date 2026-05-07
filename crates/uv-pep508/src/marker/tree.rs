@@ -3680,6 +3680,6 @@ mod test {
         );
         assert!(!marker.evaluate_only_extras(std::slice::from_ref(&a)));
         assert!(!marker.evaluate_only_extras(std::slice::from_ref(&b)));
-        assert!(marker.evaluate_only_extras(&[a.clone(), b.clone()]));
+        assert!(marker.evaluate_only_extras(&[a, b]));
     }
 }

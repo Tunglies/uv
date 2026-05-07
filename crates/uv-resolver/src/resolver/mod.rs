@@ -330,7 +330,7 @@ impl<InstalledPackages: InstalledPackagesProvider> ResolverState<InstalledPackag
         let mut visited = FxHashSet::default();
 
         let root = PubGrubPackage::from(PubGrubPackageInner::Root(self.project.clone()));
-        let pubgrub = State::init(root.clone(), MIN_VERSION.clone());
+        let pubgrub = State::init(root, MIN_VERSION.clone());
         let prefetcher = BatchPrefetcher::new(
             self.capabilities.clone(),
             self.index.clone(),
@@ -1639,12 +1639,12 @@ impl<InstalledPackages: InstalledPackagesProvider> ResolverState<InstalledPackag
 
         let forks = vec![
             VersionFork {
-                env: base_env.clone(),
+                env: base_env,
                 id,
                 version: Some(base_candidate.version().clone()),
             },
             VersionFork {
-                env: local_env.clone(),
+                env: local_env,
                 id,
                 version: Some(candidate.version().clone()),
             },
@@ -3209,7 +3209,7 @@ impl ForkState {
         self.pubgrub
             .add_incompatibility(Incompatibility::custom_version(
                 self.next,
-                version.clone(),
+                version,
                 UnavailableReason::Version(reason),
             ));
     }

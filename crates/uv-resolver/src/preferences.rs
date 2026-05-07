@@ -404,7 +404,7 @@ mod tests {
         let index_with_username =
             IndexUrl::from_str("https://username@pypi_index.com/simple").unwrap();
 
-        let preference = PreferenceIndex::Explicit(index_without_creds.clone());
+        let preference = PreferenceIndex::Explicit(index_without_creds);
 
         assert!(
             preference.matches(&index_with_username),

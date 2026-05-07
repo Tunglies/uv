@@ -1123,7 +1123,7 @@ impl Workspace {
                 ) {
                     return Err(WorkspaceError::DuplicatePackage {
                         name: existing.project.name,
-                        first: existing.root.clone(),
+                        first: existing.root,
                         second: member_root,
                     });
                 }
@@ -1743,9 +1743,8 @@ impl VirtualProject {
         {
             // Otherwise, if it contains a `tool.uv.workspace` table, it's a non-project workspace
             // root.
-            let project_path = std::path::absolute(project_root)
-                .map_err(WorkspaceError::Normalize)?
-                .clone();
+            let project_path =
+                std::path::absolute(project_root).map_err(WorkspaceError::Normalize)?;
 
             let workspace = Workspace::collect_members(
                 project_path,
@@ -1761,9 +1760,8 @@ impl VirtualProject {
         } else if options.project.allows_implicit_workspace() {
             // Otherwise it's a pyproject.toml that maybe contains dependency-groups
             // that we want to treat like a project/workspace to handle those uniformly
-            let project_path = std::path::absolute(project_root)
-                .map_err(WorkspaceError::Normalize)?
-                .clone();
+            let project_path =
+                std::path::absolute(project_root).map_err(WorkspaceError::Normalize)?;
 
             let workspace = Workspace::collect_members(
                 project_path,
@@ -1814,7 +1812,7 @@ impl VirtualProject {
                 // member, so we can just update the top-level `pyproject.toml`.
                 Some(Self::NonProject(Workspace {
                     pyproject_toml,
-                    ..workspace.clone()
+                    ..workspace
                 }))
             }
         })

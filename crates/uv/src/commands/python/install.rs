@@ -128,11 +128,11 @@ impl Changelog {
 
         uninstalled
             .map(|key| ChangeEvent {
-                key: key.clone(),
+                key,
                 kind: ChangeEventKind::Removed,
             })
             .chain(installed.map(|key| ChangeEvent {
-                key: key.clone(),
+                key,
                 kind: ChangeEventKind::Added,
             }))
             .chain(reinstalled.iter().map(|key| ChangeEvent {

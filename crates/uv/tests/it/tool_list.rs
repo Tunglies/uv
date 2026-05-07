@@ -322,7 +322,7 @@ fn tool_list_bad_environment() -> Result<()> {
 
     let venv_path = uv_test::venv_bin_path(tool_dir.path().join("black"));
     // Remove the python interpreter for black
-    fs::remove_dir_all(venv_path.clone())?;
+    fs::remove_dir_all(venv_path)?;
 
     uv_snapshot!(
         context.filters(),
