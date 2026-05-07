@@ -1038,43 +1038,37 @@ impl<'lock> PylockToml {
             ) {
                 // `packages.wheels` is mutually exclusive with `packages.directory`, `packages.vcs`, and `packages.archive`.
                 (true, _, true, _, _) => {
-                    return Err(
-                        PylockTomlErrorKind::WheelWithDirectory(package.name.clone()).into(),
-                    );
+                    return Err(PylockTomlErrorKind::WheelWithDirectory(package.name).into());
                 }
                 (true, _, _, true, _) => {
-                    return Err(PylockTomlErrorKind::WheelWithVcs(package.name.clone()).into());
+                    return Err(PylockTomlErrorKind::WheelWithVcs(package.name).into());
                 }
                 (true, _, _, _, true) => {
-                    return Err(PylockTomlErrorKind::WheelWithArchive(package.name.clone()).into());
+                    return Err(PylockTomlErrorKind::WheelWithArchive(package.name).into());
                 }
                 // `packages.sdist` is mutually exclusive with `packages.directory`, `packages.vcs`, and `packages.archive`.
                 (_, true, true, _, _) => {
-                    return Err(
-                        PylockTomlErrorKind::SdistWithDirectory(package.name.clone()).into(),
-                    );
+                    return Err(PylockTomlErrorKind::SdistWithDirectory(package.name).into());
                 }
                 (_, true, _, true, _) => {
-                    return Err(PylockTomlErrorKind::SdistWithVcs(package.name.clone()).into());
+                    return Err(PylockTomlErrorKind::SdistWithVcs(package.name).into());
                 }
                 (_, true, _, _, true) => {
-                    return Err(PylockTomlErrorKind::SdistWithArchive(package.name.clone()).into());
+                    return Err(PylockTomlErrorKind::SdistWithArchive(package.name).into());
                 }
                 // `packages.directory` is mutually exclusive with `packages.vcs`, and `packages.archive`.
                 (_, _, true, true, _) => {
-                    return Err(PylockTomlErrorKind::DirectoryWithVcs(package.name.clone()).into());
+                    return Err(PylockTomlErrorKind::DirectoryWithVcs(package.name).into());
                 }
                 (_, _, true, _, true) => {
-                    return Err(
-                        PylockTomlErrorKind::DirectoryWithArchive(package.name.clone()).into(),
-                    );
+                    return Err(PylockTomlErrorKind::DirectoryWithArchive(package.name).into());
                 }
                 // `packages.vcs` is mutually exclusive with `packages.archive`.
                 (_, _, _, true, true) => {
-                    return Err(PylockTomlErrorKind::VcsWithArchive(package.name.clone()).into());
+                    return Err(PylockTomlErrorKind::VcsWithArchive(package.name).into());
                 }
                 (false, false, false, false, false) => {
-                    return Err(PylockTomlErrorKind::MissingSource(package.name.clone()).into());
+                    return Err(PylockTomlErrorKind::MissingSource(package.name).into());
                 }
                 _ => {}
             }
@@ -1174,16 +1168,12 @@ impl<'lock> PylockToml {
                 }
             } else {
                 return match (no_binary, no_build) {
-                    (true, true) => {
-                        Err(PylockTomlErrorKind::NoBinaryNoBuild(package.name.clone()).into())
-                    }
+                    (true, true) => Err(PylockTomlErrorKind::NoBinaryNoBuild(package.name).into()),
                     (true, false) if is_wheel => {
-                        Err(PylockTomlErrorKind::NoBinaryWheelOnly(package.name.clone()).into())
+                        Err(PylockTomlErrorKind::NoBinaryWheelOnly(package.name).into())
                     }
-                    (true, false) => {
-                        Err(PylockTomlErrorKind::NoBinary(package.name.clone()).into())
-                    }
-                    (false, true) => Err(PylockTomlErrorKind::NoBuild(package.name.clone()).into()),
+                    (true, false) => Err(PylockTomlErrorKind::NoBinary(package.name).into()),
+                    (false, true) => Err(PylockTomlErrorKind::NoBuild(package.name).into()),
                     (false, false) if is_wheel => Err(PylockTomlError {
                         kind: Box::new(PylockTomlErrorKind::IncompatibleWheelOnly(
                             package.name.clone(),
@@ -1491,7 +1481,7 @@ impl PylockTomlVcs {
         // Reconstruct the PEP 508-compatible URL from the `GitSource`.
         let url = DisplaySafeUrl::from(ParsedGitUrl {
             url: git_url.clone(),
-            subdirectory: subdirectory.clone(),
+            subdirectory,
         });
 
         Ok(GitSourceDist {

@@ -348,10 +348,10 @@ impl TextCredentialStore {
         // TODO(zanieb): Consider adding `DisplaySafeUrlRef` so we can avoid this clone
         // TODO(zanieb): We could also return early here if we can't normalize to a `Service`
         if let Ok(url_service) = Service::try_from(url.clone()) {
-            if let Some(credential) = self.credentials.get(&(
-                url_service.clone(),
-                Username::from(username.map(str::to_string)),
-            )) {
+            if let Some(credential) = self
+                .credentials
+                .get(&(url_service, Username::from(username.map(str::to_string))))
+            {
                 return Ok(Some(credential));
             }
         }
@@ -462,7 +462,7 @@ mod tests {
         let credentials = Credentials::basic(Some("user".to_string()), Some("pass".to_string()));
 
         let service = Service::from_str("https://example.com").unwrap();
-        store.insert(service.clone(), credentials.clone());
+        store.insert(service.clone(), credentials);
         let url = DisplaySafeUrl::parse("https://example.com/").unwrap();
         assert!(store.get_credentials(&url, None).unwrap().is_some());
 
@@ -533,7 +533,7 @@ password = "pass2"
 
         // Store credentials for a specific path prefix
         let service = Service::from_str("https://example.com/api").unwrap();
-        store.insert(service.clone(), credentials.clone());
+        store.insert(service, credentials);
 
         // Should match URLs that are prefixes of the stored service
         let matching_urls = [
@@ -571,7 +571,7 @@ password = "pass2"
 
         // Store by full URL (realm)
         let service = Service::from_str("https://example.com").unwrap();
-        store.insert(service.clone(), credentials.clone());
+        store.insert(service, credentials);
 
         // Should match URLs in the same realm
         let matching_urls = [
@@ -618,8 +618,8 @@ password = "pass2"
         // Store credentials with different prefix lengths
         let general_service = Service::from_str("https://example.com/api").unwrap();
         let specific_service = Service::from_str("https://example.com/api/v1").unwrap();
-        store.insert(general_service.clone(), general_cred);
-        store.insert(specific_service.clone(), specific_cred);
+        store.insert(general_service, general_cred);
+        store.insert(specific_service, specific_cred);
 
         // Should match the most specific prefix
         let url = DisplaySafeUrl::parse("https://example.com/api/v1/users").unwrap();
@@ -638,7 +638,7 @@ password = "pass2"
         let url = DisplaySafeUrl::parse("https://example.com").unwrap();
         let service = Service::from_str("https://example.com").unwrap();
         let user1_creds = Credentials::basic(Some("user1".to_string()), Some("pass1".to_string()));
-        store.insert(service.clone(), user1_creds.clone());
+        store.insert(service, user1_creds);
 
         // Should return credentials when username matches
         let result = store.get_credentials(&url, Some("user1")).unwrap();
@@ -707,7 +707,7 @@ password = "pass2"
         let user2_creds = Credentials::basic(Some("user2".to_string()), Some("pass2".to_string()));
 
         store.insert(service.clone(), user1_creds);
-        store.insert(service.clone(), user2_creds);
+        store.insert(service, user2_creds);
 
         let url = DisplaySafeUrl::parse("https://example.com/api/v1").unwrap();
 

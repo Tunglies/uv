@@ -2558,8 +2558,7 @@ impl From<OptionsWire> for Options {
                 http_proxy,
                 https_proxy,
                 no_proxy,
-                // Used twice for backwards compatibility
-                allow_insecure_host: allow_insecure_host.clone(),
+                allow_insecure_host,
             },
             top_level: ResolverInstallerSchema {
                 index,

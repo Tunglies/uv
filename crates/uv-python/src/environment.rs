@@ -213,7 +213,7 @@ impl PythonEnvironment {
         if !(executable.is_symlink() || executable.is_file()) {
             return Err(InvalidEnvironment {
                 path: root.as_ref().to_path_buf(),
-                kind: InvalidEnvironmentKind::MissingExecutable(executable.clone()),
+                kind: InvalidEnvironmentKind::MissingExecutable(executable),
             }
             .into());
         }

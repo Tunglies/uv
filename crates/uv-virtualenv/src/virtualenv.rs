@@ -225,7 +225,7 @@ pub(crate) fn create(
                     &base_python.display()
                 );
                 using_minor_version_link = true;
-                minor_version_link.symlink_executable.clone()
+                minor_version_link.symlink_executable
             }
         } else {
             base_python.clone()

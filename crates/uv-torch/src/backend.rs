@@ -242,7 +242,7 @@ impl TorchStrategy {
                 Some(Accelerator::Cuda { driver_version }) => {
                     return Ok(Self::Cuda {
                         os: os.clone(),
-                        driver_version: driver_version.clone(),
+                        driver_version,
                         source,
                     });
                 }

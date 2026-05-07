@@ -198,7 +198,7 @@ pub fn release_specifier_to_range(specifier: VersionSpecifier, trim: bool) -> Ra
             // For (not-)equal-star, trailing zeroes are still before the star.
             let low_full = version.only_release();
             let high = {
-                let mut high = low_full.clone();
+                let mut high = low_full;
                 let mut release = high.release().to_vec();
                 *release.last_mut().unwrap() += 1;
                 high = high.with_release(release);
@@ -210,7 +210,7 @@ pub fn release_specifier_to_range(specifier: VersionSpecifier, trim: bool) -> Ra
             // For (not-)equal-star, trailing zeroes are still before the star.
             let low_full = version.only_release();
             let high = {
-                let mut high = low_full.clone();
+                let mut high = low_full;
                 let mut release = high.release().to_vec();
                 *release.last_mut().unwrap() += 1;
                 high = high.with_release(release);

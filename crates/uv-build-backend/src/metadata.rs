@@ -131,7 +131,6 @@ pub fn check_direct_build(
             pyproject_toml
                 .build_system
                 .build_backend
-                .clone()
                 .unwrap_or_default(),
         ));
     }
